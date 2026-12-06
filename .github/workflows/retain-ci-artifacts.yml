@@ -1,0 +1,43 @@
+name: Retain CI artifacts
+
+on:
+  workflow_run:
+    workflows: ["CI MARTES FC"]
+    types: [completed]
+  schedule:
+    - cron: '27 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: retain-ci-artifacts
+  cancel-in-progress: false
+
+jobs:
+  retain:
+    name: Keep the three newest CI archives
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Remove older CI archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_PATTERN: '^(martes-fc-visual|martes-fc-webkit)-[0-9]+$'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          endpoint="repos/$GITHUB_REPOSITORY/actions/artifacts"
+          pages="$(gh api --paginate "$endpoint?per_page=100")"
+          obsolete="$(jq -sr --arg pattern "$ARTIFACT_PATTERN" '
+            [.[].artifacts[] | select(.expired == false and (.name | test($pattern)))]
+            | unique_by(.id)
+            | sort_by(.created_at, .id) | reverse
+            | .[3:][].id
+          ' <<< "$pages")"
+
+          for artifact_id in $obsolete; do
+            gh api --method DELETE "$endpoint/$artifact_id"
+          done
