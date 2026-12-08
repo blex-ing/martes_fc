@@ -1,0 +1,41 @@
+name: Engineering artifact retention
+on:
+  workflow_call:
+    inputs:
+      reserve:
+        type: string
+        required: false
+        default: ''
+  workflow_dispatch:
+  schedule:
+    - cron: '31 */6 * * *'
+  push:
+    branches: ['feature/engineering-standard', 'feature/architecture-floorplan']
+    paths:
+      - 'documentacion/engineering/artifact-*'
+      - '.github/workflows/engineering-artifact-cleanup.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  prune:
+    if: github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: engineering-artifact-cleanup
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test documentacion/engineering/artifact-retention.test.mjs
+      - name: Clean only allowlisted completed-run artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESERVE: ${{ inputs.reserve }}
+        run: node documentacion/engineering/artifact-retention.mjs --apply "--reserve=$RESERVE"
