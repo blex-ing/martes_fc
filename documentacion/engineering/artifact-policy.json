@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "classes": {
+    "visual": {
+      "keep": 1,
+      "maxAgeHours": 24,
+      "maxBytes": 31457280,
+      "patterns": [
+        "^engineering-visual-[0-9]+$",
+        "^martes-fc-(visual|webkit)-[0-9]+$"
+      ]
+    },
+    "coverage": {
+      "keep": 2,
+      "maxAgeHours": 336,
+      "maxBytes": 10485760,
+      "patterns": [
+        "^coverage-[a-f0-9]{40}$",
+        "^engineering-coverage-[0-9]+$"
+      ]
+    },
+    "build": {
+      "keep": 3,
+      "maxAgeHours": 2160,
+      "maxBytes": 52428800,
+      "patterns": [
+        "^engineering-build-v[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$"
+      ]
+    },
+    "feature": {
+      "keep": 3,
+      "maxAgeHours": 24,
+      "maxBytes": 31457280,
+      "patterns": [
+        "^engineering-feature-build-[0-9]+$"
+      ]
+    },
+    "quality": {
+      "keep": 2,
+      "maxAgeHours": 168,
+      "maxBytes": 10485760,
+      "patterns": [
+        "^engineering-quality-[0-9]+$"
+      ]
+    }
+  }
+}

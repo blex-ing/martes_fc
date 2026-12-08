@@ -1,0 +1,26 @@
+name: Engineering Floorplan
+on:
+  pull_request:
+    branches: [develop, main, master]
+  push:
+    branches: [develop, 'feature/engineering-standard', 'feature/architecture-floorplan']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: floorplan-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  architecture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: node --test documentacion/engineering/artifact-retention.test.mjs
+      - run: node documentacion/engineering/floorplan.mjs --check
