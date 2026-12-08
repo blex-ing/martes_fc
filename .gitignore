@@ -10,3 +10,5 @@ playwright-report/
 test-results/
 .vite/
 .wrangler/
+/floorplan/
+/floorplan-review/

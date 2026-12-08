@@ -1,0 +1,122 @@
+{
+  "$schema": "floorplan/architecture@1",
+  "project": {
+    "name": "Martes FC",
+    "summary": "Interfaz React de fútbol, lógica de estadísticas, persistencia y Worker con migraciones.",
+    "entrypoints": [
+      "web/src/main.tsx",
+      "worker/index.ts"
+    ]
+  },
+  "audience": "developers",
+  "include": [
+    "code",
+    "config",
+    "data"
+  ],
+  "ignore": [
+    "documentacion/**",
+    "floorplan/**",
+    "floorplan-review/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/*.min.js",
+    "**/.env",
+    "**/.env.*"
+  ],
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Aplicación web",
+      "kind": "ui",
+      "paths": [
+        "web/**"
+      ],
+      "summary": "Aplicación web — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "id": "web.views",
+      "label": "Vistas y perfiles",
+      "kind": "feature",
+      "paths": [
+        "web/src/views/**",
+        "web/src/components/**",
+        "web/src/AdminPanel.tsx"
+      ],
+      "summary": "Vistas y perfiles — ámbito de archivos identificado en el árbol de Martes FC.",
+      "parent": "web"
+    },
+    {
+      "id": "web.domain",
+      "label": "Estadísticas",
+      "kind": "library",
+      "paths": [
+        "web/src/domain/**"
+      ],
+      "summary": "Estadísticas — ámbito de archivos identificado en el árbol de Martes FC.",
+      "parent": "web"
+    },
+    {
+      "id": "web.data",
+      "label": "Datos y almacenamiento",
+      "kind": "data",
+      "paths": [
+        "web/src/data/**"
+      ],
+      "summary": "Datos y almacenamiento — ámbito de archivos identificado en el árbol de Martes FC.",
+      "parent": "web"
+    },
+    {
+      "id": "worker",
+      "label": "Cloudflare Worker",
+      "kind": "service",
+      "paths": [
+        "worker/**"
+      ],
+      "summary": "Cloudflare Worker — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "id": "database",
+      "label": "Migraciones SQL",
+      "kind": "data",
+      "paths": [
+        "migrations/**"
+      ],
+      "summary": "Migraciones SQL — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "id": "infra",
+      "label": "Construcción y CI",
+      "kind": "infra",
+      "summary": "Configuración, automatización y archivos de raíz.",
+      "paths": [
+        ".github/**",
+        "wrangler.jsonc",
+        "**"
+      ],
+      "exclude": []
+    }
+  ],
+  "tour": [
+    {
+      "node": "web",
+      "title": "Aplicación web",
+      "note": "Aplicación web — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "node": "worker",
+      "title": "Cloudflare Worker",
+      "note": "Cloudflare Worker — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "node": "database",
+      "title": "Migraciones SQL",
+      "note": "Migraciones SQL — ámbito de archivos identificado en el árbol de Martes FC."
+    },
+    {
+      "node": "infra",
+      "title": "Construcción y CI",
+      "note": "Configuración, automatización y archivos de raíz."
+    }
+  ]
+}
