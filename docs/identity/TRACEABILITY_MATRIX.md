@@ -12,7 +12,7 @@
 | RF-IAM-08 | sin contraseñas propias: revisión/prueba | Pendiente |
 | RF-IAM-09 | entornos separados: revisión/prueba | Pendiente |
 | RF-IAM-10 | secretos seguros: revisión/prueba | Pendiente |
-| RF-IAM-12 | auditoría: revisión/prueba | Pendiente |
+| RF-IAM-11 | auditoría: revisión/prueba | Pendiente |
 | RF-IAM-12 | tests seguridad: revisión/prueba | Pendiente |
 | RF-IAM-13 | backups/restore: revisión/prueba | Pendiente |
 | RF-IAM-14 | rollback: revisión/prueba | Pendiente |
