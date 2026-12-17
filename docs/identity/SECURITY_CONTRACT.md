@@ -1,4 +1,4 @@
-# Contrato de identidad — v1.0.0 (propuesta)
+# Contrato de identidad — v1.1 (propuesta)
 
 ALI-TIO-TECH©. Requisitos genéricos:
 - RF-IAM-01: Keycloak
@@ -11,7 +11,7 @@ ALI-TIO-TECH©. Requisitos genéricos:
 - RF-IAM-08: sin contraseñas propias
 - RF-IAM-09: entornos separados
 - RF-IAM-10: secretos seguros
-- RF-IAM-11: auditoría
+- RF-IAM-12: auditoría
 - RF-IAM-12: tests seguridad
 - RF-IAM-13: backups/restore
 - RF-IAM-14: rollback
@@ -19,5 +19,9 @@ ALI-TIO-TECH©. Requisitos genéricos:
 - RF-IAM-16: rutas públicas intactas
 - RF-IAM-17: aislamiento
 - RF-IAM-18: privacidad
+- RF-IAM-19: prevención de regresiones de seguridad
+- RF-IAM-20: trazabilidad de requisitos, issues, commits y pruebas
 
 Sin secretos en frontend, tokens en memoria; validación backend y mínimo privilegio. No detallar infraestructura privada.
+
+Resumen publicable del contrato corporativo v1.1; fuente de verdad bajo custodia corporativa. Revisar versión aprobada antes de implementar. Validar JWKS y rotación; BFF para operaciones sensibles; no guardar tokens en localStorage.
