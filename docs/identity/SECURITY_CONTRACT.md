@@ -11,7 +11,7 @@ ALI-TIO-TECH©. Requisitos genéricos:
 - RF-IAM-08: sin contraseñas propias
 - RF-IAM-09: entornos separados
 - RF-IAM-10: secretos seguros
-- RF-IAM-12: auditoría
+- RF-IAM-11: auditoría
 - RF-IAM-12: tests seguridad
 - RF-IAM-13: backups/restore
 - RF-IAM-14: rollback
