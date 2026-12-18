@@ -138,3 +138,8 @@
 @media(max-width:950px){
  .hero-club,.bar-identity span,.match-detail-caption,.player-card h3,.profile-top h2{min-width:0;overflow-wrap:anywhere}
 }
+
+.page-footer{flex-wrap:wrap}
+
+.footer-signature{display:flex;flex:0 0 100%;min-width:0;justify-content:space-between;gap:.45rem 1rem;line-height:1.55}
+@media (max-width:640px){.footer-signature{flex-direction:column;align-items:center;text-align:center;width:100%}}
