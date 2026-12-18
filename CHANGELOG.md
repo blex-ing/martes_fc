@@ -1,3 +1,7 @@
+## v0.3.14 — Firma del pie de página
+
+- Copyright propio de MARTES FC y firma de desarrollo separados, sin cambiar la navegación ni los datos.
+
 ## [Unreleased] — D1 bindings y seguridad de entornos
 - Registrados en Wrangler los identificadores reales de `martes-fc-prod` y `martes-fc-preview`.
 - Configuración independiente de migraciones de preview y comprobación CI contra contaminación de producción.
